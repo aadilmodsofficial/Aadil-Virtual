@@ -4,9 +4,9 @@
 
 # Aadil Virtual
 
-**Run your Android apps and games in a separate virtual space. No root needed.**
+**Run your Android apps and games in a separate virtual space. Play modded games, test your own mods. No root needed.**
 
-[![Version](https://img.shields.io/badge/version-1.6-blue)](https://github.com/aadilmodsofficial/Aadil-Virtual/releases/latest)
+[![Release](https://img.shields.io/github/v/release/aadilmodsofficial/Aadil-Virtual?label=latest&color=blue)](https://github.com/aadilmodsofficial/Aadil-Virtual/releases/latest)
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#requirements)
 [![Arch](https://img.shields.io/badge/arch-arm64--v8a-orange)](#requirements)
 [![Downloads](https://img.shields.io/github/downloads/aadilmodsofficial/Aadil-Virtual/total)](https://github.com/aadilmodsofficial/Aadil-Virtual/releases)
@@ -26,6 +26,48 @@
 - **Game library.** Browse, install and launch games from inside the app. Mods update automatically on each launch.
 - **Developer mode.** Install any app from your phone into the virtual space and launch it with Offset Tester or your own library.
 - **Light and dark themes.**
+
+## Mods
+
+### Play modded games
+- Open the **Games** tab, pick a game and tap install. The mod is set up for you.
+- **Mods update automatically** every time you launch the game, so you always have the latest version.
+- **Premium mods** are available with [VIP](https://app.aadilmods.com/virtual/plans).
+- Each account slot keeps its own game data and Google account, so you can play on several accounts.
+- v1.9 adds support for **PairIP-protected games** and improved anti-detection.
+
+### Make and test your own mods (Developer mode)
+Sign in, then turn on **Developer mode** in the More tab. Install any app or game from your phone into the virtual space and launch it in one of three ways:
+
+| Launch mode | What it does |
+|---|---|
+| **As it is** | Nothing is added. Check that an app runs, or keep a separate copy of it. |
+| **Offset Tester** | Loads [Offset Tester](https://app.aadilmods.com/offsettester/) into the game so you can test offsets while it runs. |
+| **My own library (.so)** | Loads your own arm64 library into the game. Aadil Virtual calls its `nativeInit` when the game opens. |
+
+Use **Load in activity** to load your library on a specific screen (for example after the login screen).
+
+```cpp
+#include <jni.h>
+
+extern "C"
+JNIEXPORT void JNICALL
+Java_com_aadil_virtual_helper_AadilGuest_nativeInit(JNIEnv *env, jclass clazz,
+        jobject context, jobject activity, jstring activityName) {
+    // Runs once per launch, on the main thread, when the target activity opens.
+}
+```
+
+- Build for **arm64-v8a**, and keep `nativeInit` short (start your own thread for heavy work).
+- A library without `nativeInit` still loads, so static constructors run.
+- Developer mode has its own Google services slot for testing sign-in.
+
+**Don't want to start from zero?** [Aadil Native Menu](https://github.com/aadilmodsofficial/Aadil-Native-Menu) is our open-source mod menu template (floating menu, KittyMemory patching, hooks, string obfuscation). Set `LOAD_FROM_APK = false` in `Main.cpp`, build it and load it with **My own library (.so)**.
+
+Full guide: [app.aadilmods.com/virtual/developer](https://app.aadilmods.com/virtual/developer)
+
+### Publish your mod in the app
+Made a working mod? You can have it published in Aadil Virtual. It can't be for a game that is already in the app or that Aadil plans to work on. See the rules on the [Developer mode page](https://app.aadilmods.com/virtual/developer) and contact Aadil on [Telegram](https://t.me/aadilmodsofficial) or [Discord](https://discord.gg/4X8Hhgwc5A).
 
 ## Screenshots
 
@@ -60,6 +102,8 @@ Setup guide: [app.aadilmods.com/virtual/setup](https://app.aadilmods.com/virtual
 | | Free | VIP |
 |---|---|---|
 | Launching games | Quick activation, resets daily | Always on, no activation |
+| Modded games & automatic mod updates | Yes | Yes |
+| Developer mode | Yes | Yes |
 | Premium mods | No | Yes |
 | Support | Standard | Priority |
 | Devices | Activated per device | One device at a time (move it with a reset request) |
@@ -76,6 +120,12 @@ Games running inside the virtual space may need them, so the app has to declare 
 
 **Can I use VIP on two phones?**
 No. VIP works on one device at a time. Send a reset request to move it to a new phone.
+
+**Do mods update by themselves?**
+Yes. Every time you launch a game, Aadil Virtual checks for a newer mod and updates it.
+
+**Can I load my own mod menu?**
+Yes. Turn on Developer mode and launch the game with **My own library (.so)**. See [Developer mode](https://app.aadilmods.com/virtual/developer).
 
 **My phone is 32-bit. Will it work?**
 No. Only arm64 devices are supported.
