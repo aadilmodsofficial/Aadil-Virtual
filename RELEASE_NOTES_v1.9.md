@@ -1,9 +1,9 @@
-## Aadil Virtual v1.8
+## Aadil Virtual v1.9
 
 **Requires:** Android 7.0+, arm64 only. No root.
 
 ### Download
-Get `Aadil_Virtual_v1.8_Official.apk` under **Assets** below.
+Get `Aadil_Virtual_v1.9_Official.apk` under **Assets** below.
 
 ### What's new
 - Upgraded launcher engine for better compatibility and performance
